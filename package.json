@@ -1,0 +1,75 @@
+{
+  "name": "mars-lang-extension",
+  "displayName": "Mars Language Support",
+  "description": "Language support for Mars programming language",
+  "version": "0.0.1",
+  "publisher": "mars-dev",
+  "main": "./out/extension.js",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "activationEvents": [],
+  "icon": "logo.png",
+  "categories": [
+    "Programming Languages"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.9.3"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Mars",
+      "properties": {
+        "mars.interpreterPath": {
+          "type": "string",
+          "default": "C:\\mars\\mars\\mars.exe",
+          "description": "Path to the Mars interpreter executable."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "mars",
+        "extensions": [".mars", ".m3"],
+        "aliases": ["Mars", "mars"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mars",
+        "scopeName": "source.mars",
+        "path": "./syntaxes/mars.tmLanguage.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Mars Theme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/mars-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "mars.runFile",
+        "title": "Mars: Run File",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mars.runFile",
+          "group": "navigation",
+          "when": "resourceExtname == .mars"
+        }
+      ]
+    }
+  }
+}
